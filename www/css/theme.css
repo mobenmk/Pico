@@ -581,3 +581,21 @@ nav button.on svg{transform:translateY(-2px) scale(1.15)}
 .sxc{padding:14px 16px;margin-top:10px}
 .sxc .pb{width:100%;margin-top:8px}
 .sxo{margin-top:12px;width:100%;background:#7f1d1d!important}
+#chatv{--tx:#f4f5f9;--mu:#9aa3b8;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.1);background:#0d0b16!important;background-image:none!important;color:var(--tx)}
+#chatv::before,#chatv::after,#chatv #msgs::before{content:none!important;display:none!important}
+#chatv #msgs{background:transparent!important;padding:40px 12px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)}
+#chatv .bub{background:#232838!important;color:#f4f5f9!important;opacity:1!important;font-size:17px;line-height:1.75;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#chatv .bub.me{background:linear-gradient(180deg,#7c5cff,#2f6bff)!important}
+#chatv .bub small{color:rgba(255,255,255,.72)!important;opacity:1!important}
+#selbar2{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:rgba(18,14,32,.97);border-bottom:1px solid var(--line);animation:selIn .2s ease}
+@keyframes selIn{from{opacity:0}to{opacity:1}}
+#selbar2 b{flex:1;font-size:19px;padding-inline-start:6px}
+#selbar2 button{width:44px;height:44px;border-radius:50%;background:var(--glass);border:0;color:var(--tx);display:flex;align-items:center;justify-content:center;padding:0}
+#selbar2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ci.sel{background:color-mix(in srgb,var(--ac,#8b5cf6) 22%,transparent);border-radius:18px}
+.ci.sel .avw{position:relative}
+.ci.sel .avw::after{content:"✓";position:absolute;left:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:#2f9bff;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.ci.pinned{background:rgba(255,255,255,.04)}
+.ci.pinned .cm small::after{content:"";display:inline-block;width:14px;height:14px;margin-inline-start:6px;vertical-align:-2px;background:currentColor;opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6l-1 6 3 3H7l3-3zM12 13v7'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-ah="1"] .ci.arch[data-arch="1"]{display:none}
+.spg.nob{animation:none!important;transition:none!important}
