@@ -27,22 +27,39 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-const val SERVER = "http://127.0.0.1:5001"
+const val LINK = "https://raw.githubusercontent.com/mobenmk/Picko-link/main/url2.txt"
+var serverUrl = ""
+
+fun findServer(): String {
+    return try {
+        val c = URL(LINK + "?t=" + System.currentTimeMillis()).openConnection() as HttpURLConnection
+        c.connectTimeout = 6000
+        c.readTimeout = 6000
+        val u = c.inputStream.bufferedReader().readText().trim()
+        if (u.startsWith("https://")) u else "http://127.0.0.1:5001"
+    } catch (e: Exception) {
+        "http://127.0.0.1:5001"
+    }
+}
 
 suspend fun post(path: String, body: JSONObject): JSONObject = withContext(Dispatchers.IO) {
-    try {
-        val c = URL(SERVER + path).openConnection() as HttpURLConnection
-        c.requestMethod = "POST"
-        c.connectTimeout = 8000
-        c.readTimeout = 25000
-        c.setRequestProperty("Content-Type", "application/json")
-        c.doOutput = true
-        c.outputStream.use { it.write(body.toString().toByteArray()) }
-        val s = if (c.responseCode < 400) c.inputStream else c.errorStream
-        JSONObject(s.bufferedReader().readText())
-    } catch (e: Exception) {
-        JSONObject().put("ok", false).put("error", "اتصال به سرور برقرار نشد")
+    for (attempt in 0..1) {
+        try {
+            if (serverUrl.isEmpty()) serverUrl = findServer()
+            val c = URL(serverUrl + path).openConnection() as HttpURLConnection
+            c.requestMethod = "POST"
+            c.connectTimeout = 8000
+            c.readTimeout = 25000
+            c.setRequestProperty("Content-Type", "application/json")
+            c.doOutput = true
+            c.outputStream.use { it.write(body.toString().toByteArray()) }
+            val st = if (c.responseCode < 400) c.inputStream else c.errorStream
+            return@withContext JSONObject(st.bufferedReader().readText())
+        } catch (e: Exception) {
+            serverUrl = ""
+        }
     }
+    JSONObject().put("ok", false).put("error", "اتصال به سرور برقرار نشد")
 }
 
 class MainActivity : ComponentActivity() {
