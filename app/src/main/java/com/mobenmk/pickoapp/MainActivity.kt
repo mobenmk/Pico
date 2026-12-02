@@ -290,8 +290,8 @@ fun ChatListScreen(
         Column(Modifier.fillMaxSize()) {
             TopBar("Picko") {
                 Text(name, color = Color(0xFFBBBBBB))
-                TextButton(onClick
-}
+                Text("خروج", color = Color.White, modifier = Modifier.clickable { onLogout() }.padding(12.dp))
+            }
             if (err.isNotEmpty()) Text(err, color = Color(0xFFFF8A8A), modifier = Modifier.padding(12.dp))
             if (chats.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
