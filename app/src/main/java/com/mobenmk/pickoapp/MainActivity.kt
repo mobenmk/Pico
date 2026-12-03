@@ -46,16 +46,34 @@ const val LINK = "https://raw.githubusercontent.com/mobenmk/Picko-link/main/url2
 var serverUrl = ""
 var token = ""
 
-fun findServer(): String {
+fun pingOk(base: String): Boolean {
     return try {
-        val c = URL(LINK + "?t=" + System.currentTimeMillis()).openConnection() as HttpURLConnection
+        val c = URL(base + "/ping").openConnection() as HttpURLConnection
+        c.connectTimeout = 4000
+        c.readTimeout = 4000
+        c.inputStream.bufferedReader().readText().trim() == "ok"
+    } catch (e: Exception) {
+        false
+    }
+}
+
+fun readUrl(link: String): String {
+    return try {
+        val c = URL(link).openConnection() as HttpURLConnection
         c.connectTimeout = 6000
         c.readTimeout = 6000
-        val u = c.inputStream.bufferedReader().readText().trim()
-        if (u.startsWith("https://")) u else "http://127.0.0.1:5001"
+        c.inputStream.bufferedReader().readText().trim()
     } catch (e: Exception) {
-        "http://127.0.0.1:5001"
+        ""
     }
+}
+
+fun findServer(): String {
+    val local = "http://127.0.0.1:5001"
+    if (pingOk(local)) return local
+    val u = readUrl(LINK + "?t=" + System.currentTimeMillis())
+    if (u.startsWith("https://") && pingOk(u)) return u
+    return ""
 }
 
 suspend fun post(path: String, body: JSONObject): JSONObject = withContext(Dispatchers.IO) {
