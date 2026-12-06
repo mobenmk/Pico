@@ -27,7 +27,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-const val APP_NAME = "\u0647\u0631\u0627\u062a \u06af\u0631\u0627\u0645"
+const val APP_NAME = "Herat Gram"
 const val LINK = "https://raw.githubusercontent.com/mobenmk/Picko-link/main/url2.txt"
 var serverUrl = ""
 var token = ""
@@ -145,9 +145,18 @@ fun Avatar(name: String, av: String, size: Int = 52, online: Boolean = false) {
             Modifier.fillMaxSize()
                 .clip(CircleShape)
                 .background(Brush.linearGradient(GRADS[g]))
-                .border(1.dp, Color(0x55FFFFFF), CircleShape),
+                .border(1.dp, Color(0x66FFFFFF), CircleShape),
             contentAlignment = Alignment.Center
         ) {
+            Box(
+                Modifier.fillMaxSize().background(
+                    Brush.verticalGradient(
+                        0f to Color(0x55FFFFFF),
+                        0.5f to Color(0x00FFFFFF),
+                        1f to Color(0x33000000)
+                    )
+                )
+            )
             Text(label, color = Color.White, fontSize = (size * 0.46f).sp, fontWeight = FontWeight.Bold)
         }
         if (online) {

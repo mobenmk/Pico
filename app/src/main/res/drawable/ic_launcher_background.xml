@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0 0 H108 V108 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="8" android:startY="0" android:endX="100" android:endY="108">
+                <item android:offset="0" android:color="#FFCBB5FF"/>
+                <item android:offset="0.42" android:color="#FF7C52FF"/>
+                <item android:offset="1" android:color="#FF3016B0"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0 0 H108 V108 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="26" android:centerY="12" android:gradientRadius="78">
+                <item android:offset="0" android:color="#70FFFFFF"/>
+                <item android:offset="0.55" android:color="#18FFFFFF"/>
+                <item android:offset="1" android:color="#00FFFFFF"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0 0 H108 V108 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="96" android:centerY="100" android:gradientRadius="60">
+                <item android:offset="0" android:color="#5A2DE0C0"/>
+                <item android:offset="0.6" android:color="#102DE0C0"/>
+                <item android:offset="1" android:color="#002DE0C0"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M66 98 C66 83.6406 77.6406 72 92 72 C106.359 72 118 83.6406 118 98 C118 112.359 106.359 124 92 124 C77.6406 124 66 112.359 66 98 Z" android:strokeColor="#16FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M50 98 C50 74.804 68.804 56 92 56 C115.196 56 134 74.804 134 98 C134 121.196 115.196 140 92 140 C68.804 140 50 121.196 50 98 Z" android:strokeColor="#12FFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M34 98 C34 65.9675 59.9675 40 92 40 C124.033 40 150 65.9675 150 98 C150 130.033 124.033 156 92 156 C59.9675 156 34 130.033 34 98 Z" android:strokeColor="#0EFFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M18 98 C18 57.1309 51.1309 24 92 24 C132.869 24 166 57.1309 166 98 C166 138.869 132.869 172 92 172 C51.1309 172 18 138.869 18 98 Z" android:strokeColor="#0AFFFFFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M0 0 H108 V44 C86 58 22 58 0 44 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="56">
+                <item android:offset="0" android:color="#3CFFFFFF"/>
+                <item android:offset="1" android:color="#00FFFFFF"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0 66 H108 V108 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="66" android:endX="0" android:endY="108">
+                <item android:offset="0" android:color="#00000000"/>
+                <item android:offset="1" android:color="#44140A66"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M86 18.8 Q87.456 22.544 91.2 24 Q87.456 25.456 86 29.2 Q84.544 25.456 80.8 24 Q84.544 22.544 86 18.8 Z" android:fillColor="#EFFFFFFF"/>
+    <path android:pathData="M22 74.8 Q22.896 77.104 25.2 78 Q22.896 78.896 22 81.2 Q21.104 78.896 18.8 78 Q21.104 77.104 22 74.8 Z" android:fillColor="#CCFFFFFF"/>
+    <path android:pathData="M28.9 30 C28.9 29.3925 29.3925 28.9 30 28.9 C30.6075 28.9 31.1 29.3925 31.1 30 C31.1 30.6075 30.6075 31.1 30 31.1 C29.3925 31.1 28.9 30.6075 28.9 30 Z" android:fillColor="#99FFFFFF"/>
+    <path android:pathData="M89.1 60 C89.1 59.5029 89.5029 59.1 90 59.1 C90.4971 59.1 90.9 59.5029 90.9 60 C90.9 60.4971 90.4971 60.9 90 60.9 C89.5029 60.9 89.1 60.4971 89.1 60 Z" android:fillColor="#80FFFFFF"/>
+</vector>

@@ -23,6 +23,10 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.draw.scale
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.Image
 
 @Composable
 fun LoginScreen(onDone: (JSONObject) -> Unit) {
@@ -34,7 +38,10 @@ fun LoginScreen(onDone: (JSONObject) -> Unit) {
     val scope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(Modifier.padding(24.dp).glass(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Avatar("H", "0:12", 84)
+            Box(Modifier.size(96.dp).clip(RoundedCornerShape(22.dp))) {
+                Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.fillMaxSize())
+                Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.fillMaxSize().scale(1.22f))
+            }
             Spacer(Modifier.height(12.dp))
             Text(APP_NAME, color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
